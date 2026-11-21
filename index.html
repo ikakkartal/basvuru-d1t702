@@ -182,6 +182,16 @@
 
 <header>
   <h1>İş Başvuru Formu</h1>
+  <script>
+  (function () {
+    var b = document.getElementById("basvuruListesiBilgi");
+    window.BASVURU_LISTESI = (b && b.getAttribute("data-liste")) || "";
+    if (!window.BASVURU_LISTESI) return;
+    document.title = window.BASVURU_LISTESI + " — Başvuru Formu";
+    var h = document.querySelector("header h1");
+    if (h) h.insertAdjacentHTML("beforeend", '<span style="display:block;margin-top:6px;font-size:.8em;color:#fde68a">' + window.BASVURU_LISTESI + "</span>");
+  })();
+  </script>
   <p>Lütfen aşağıdaki bilgileri eksiksiz doldurun ve en altta "Kaydet ve Dosyayı İndir" butonuna basın.</p>
 </header>
 
@@ -1679,7 +1689,7 @@ var OGRENIM_VERISI = {"u":[[1,"ABDULLAH GÜL ÜNİVERSİTESİ"],[2,"ACIBADEM MEH
         body: JSON.stringify({
           pdf: b64,
           dosyaAdi: dosyaAdi,
-          ozet: { ad: ad, soyad: soyad, tc: alanDegeri("tcKimlikNo"), telefon: alanDegeri("telefon"), email: alanDegeri("email") },
+          ozet: { ad: ad, soyad: soyad, tc: alanDegeri("tcKimlikNo"), telefon: alanDegeri("telefon"), email: alanDegeri("email"), liste: window.BASVURU_LISTESI || "" },
         }),
       });
       var sonuc = null;
