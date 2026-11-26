@@ -178,7 +178,7 @@
   .mektup .imza { text-align: right; font-weight: 600; margin: 14px 0 0; line-height: 1.45; }
 </style>
 </head>
-<body>
+<body style="visibility:hidden">
 
 <header>
   <h1>İş Başvuru Formu</h1>
@@ -1709,6 +1709,22 @@ var OGRENIM_VERISI = {"u":[[1,"ABDULLAH GÜL ÜNİVERSİTESİ"],[2,"ACIBADEM MEH
       gonderBtn.textContent = "Başvuruyu Gönder";
     }
   });
+})();
+</script>
+<script>
+(function () {
+  var goster = function () { document.body.style.visibility = "visible"; };
+  var zaman = setTimeout(goster, 5000);
+  fetch("https://script.google.com/macros/s/AKfycbwxlRrytwIdNgXSppq_EjOqb3d8OusJ6lieGDP8hRNJndGxjbeoHeoVQce9HdTklaKyeg/exec" + "?durum=1", { credentials: "omit", redirect: "follow" })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d && d.aktif === false) {
+        document.body.innerHTML = '<div style="font-family:Arial,sans-serif;max-width:520px;margin:60px auto;padding:24px;text-align:center;border:1px solid #ddd;border-radius:12px"><h2 style="color:#b45309">İş Başvuru Formu</h2><p style="font-size:17px"></p><p style="color:#666">Ak Parti Kartal İstihdam Komisyonu</p></div>';
+        document.body.querySelector("p").textContent = d.mesaj || "Başvurularımız şu anda kapalıdır.";
+      }
+    })
+    .catch(function () {})
+    .then(function () { clearTimeout(zaman); goster(); });
 })();
 </script>
 </body>
