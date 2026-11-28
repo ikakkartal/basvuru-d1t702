@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="tr" translate="no">
+<head>
+
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Referans Sayfası</title>
+<style>
+  :root { --ana:#f39200; --koyu:#1f2937; --gri:#6b7280; --zemin:#f3f4f6; --hata:#b91c1c; --tamam:#047857; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--zemin); color:var(--koyu); }
+  header { background:var(--ana); color:#fff; padding:16px; text-align:center; }
+  header h1 { margin:0; font-size:20px; }
+  header p { margin:4px 0 0; font-size:14px; opacity:.9; }
+  main { max-width:420px; margin:20px auto; padding:0 16px; }
+  .kart { background:#fff; border-radius:12px; padding:20px; box-shadow:0 1px 4px rgba(0,0,0,.08); margin-bottom:16px; }
+  h2 { margin:0 0 14px; font-size:18px; }
+  label { display:block; font-size:14px; margin:12px 0 4px; color:var(--gri); }
+  input { width:100%; font-size:18px; padding:12px; border:1px solid #d1d5db; border-radius:8px; }
+  button { width:100%; margin-top:18px; font-size:18px; padding:14px; border:0; border-radius:8px; background:var(--ana); color:#fff; font-weight:600; }
+  button.ikincil { background:#fff; color:var(--koyu); border:1px solid #d1d5db; font-weight:500; font-size:16px; margin-top:10px; }
+  button:disabled { opacity:.6; }
+  .mesaj { margin-top:14px; font-size:15px; min-height:1em; }
+  .hata { color:var(--hata); } .tamam { color:var(--tamam); }
+  .bilgi { font-size:14px; color:var(--gri); line-height:1.5; }
+  [hidden] { display:none !important; }
+  .kisi { border-top:1px solid #e5e7eb; padding:12px 0; }
+  .kisi:first-child { border-top:0; }
+  .kisi .ad { font-weight:600; }
+  .kisi .tel { color:var(--gri); font-size:15px; }
+  .kisi .tel a { color:inherit; }
+  .secim { display:flex; gap:8px; margin-top:8px; }
+  .secim button { margin-top:0; font-size:15px; padding:10px; }
+  .secim .hayir { background:#fff; color:var(--hata); border:1px solid var(--hata); }
+  .cevap { margin-top:6px; font-size:15px; font-weight:600; }
+  #onay { position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; padding:16px; }
+  #onay .kutu { background:#fff; border-radius:12px; padding:20px; max-width:380px; width:100%; }
+  #onay .dugmeler { display:flex; gap:8px; }
+  #onay .dugmeler button { font-size:16px; }
+</style>
+</head>
+<body>
+<header><h1>AK Parti Kartal İstihdam Komisyonu</h1><p>Referans Sayfası</p></header>
+<main>
+  <section class="kart" id="girisEkrani">
+    <h2>Giriş</h2>
+    <label for="kod">Kullanıcı kodu</label>
+    <input id="kod" autocomplete="username" autocapitalize="characters" placeholder="Örn. AYILMA">
+    <label for="sifre">Şifre</label>
+    <input id="sifre" type="password" autocomplete="current-password">
+    <button id="girisDugme">Giriş Yap</button>
+    <button class="ikincil" id="unuttumDugme">Şifremi unuttum</button>
+    <div class="mesaj" id="girisMesaj"></div>
+  </section>
+
+  <section class="kart" id="degistirEkrani" hidden>
+    <h2>Şifrenizi değiştirin</h2>
+    <p class="bilgi" id="degistirBilgi">İlk girişte şifrenizi değiştirmeniz zorunludur. Yeni şifreniz en az 6 karakter olmalı.</p>
+    <label for="eskiSifre">Mevcut şifre</label>
+    <input id="eskiSifre" type="password" autocomplete="current-password">
+    <label for="yeniSifre" id="yeniEtiket">Yeni şifre</label>
+    <input id="yeniSifre" type="password" autocomplete="new-password">
+    <label for="yeniSifre2">Yeni şifre (tekrar)</label>
+    <input id="yeniSifre2" type="password" autocomplete="new-password">
+    <label for="eposta">E-posta adresiniz (şifrenizi unutursanız kod buraya gelir)</label>
+    <input id="eposta" type="email" autocomplete="email" inputmode="email" placeholder="ornek@gmail.com">
+    <button id="degistirDugme">Kaydet</button>
+    <div class="mesaj" id="degistirMesaj"></div>
+  </section>
+
+  <section class="kart" id="unuttumEkrani" hidden>
+    <h2>Şifremi unuttum</h2>
+    <p class="bilgi">Kullanıcı kodunuzu yazın. Kayıtlı e-posta adresinize 6 haneli bir kod gönderilecek.</p>
+    <label for="uKod">Kullanıcı kodu</label>
+    <input id="uKod" autocapitalize="characters">
+    <button id="kodIsteDugme">Kod Gönder</button>
+    <div id="yenileAlani" hidden>
+      <label for="dKod">E-postanıza gelen kod</label>
+      <input id="dKod" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+      <label for="uYeni">Yeni şifre</label>
+      <input id="uYeni" type="password" autocomplete="new-password">
+      <label for="uYeni2">Yeni şifre (tekrar)</label>
+      <input id="uYeni2" type="password" autocomplete="new-password">
+      <button id="yenileDugme">Yeni Şifreyi Kaydet</button>
+    </div>
+    <button class="ikincil" id="geriDugme">Girişe dön</button>
+    <div class="mesaj" id="unuttumMesaj"></div>
+  </section>
+
+  <div id="icerik" hidden>
+    <section class="kart">
+      <h2 id="hosgeldin">Hoş geldiniz</h2>
+      <p class="bilgi">Referans olduğunuz kişilerle ilgili Bilgilendirme Raporunuzu PDF olarak indirebilirsiniz.</p>
+      <button id="raporDugme">📄 Raporumu İndir (PDF)</button>
+      <div class="mesaj" id="raporMesaj"></div>
+    </section>
+    <section class="kart">
+      <h2>Referans olduğunuz kişiler</h2>
+      <p class="bilgi">Her kişi için bu kişiye kefil olup olmadığınızı işaretleyin. Cevabınız bir kez kaydedilir.</p>
+      <div id="kisiListesi">Yükleniyor…</div>
+      <div class="mesaj" id="kisiMesaj"></div>
+    </section>
+    <section class="kart">
+      <button class="ikincil" id="sifreDegistirDugme">Şifremi / e-postamı değiştir</button>
+      <button class="ikincil" id="cikisDugme">Çıkış</button>
+    </section>
+  </div>
+</main>
+
+<div id="onay" hidden>
+  <div class="kutu">
+    <p id="onayMetni" style="font-size:17px;line-height:1.5"></p>
+    <div class="dugmeler"><button class="ikincil" id="onayHayir">Vazgeç</button><button id="onayEvet">Onaylıyorum</button></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var anahtar = null;
+  var sifreVar = false; // şifresi olan referans yeni şifreyi boş bırakıp yalnız e-postasını değiştirebilir
+  try { anahtar = sessionStorage.getItem("refAnahtar"); } catch (e) {}
+  function degistirAc(ilk, metin) {
+    $("degistirBilgi").textContent = metin;
+    $("yeniEtiket").textContent = sifreVar ? "Yeni şifre (değiştirmeyecekseniz boş bırakın)" : "Yeni şifre (en az 6 karakter)";
+    yaz("degistirMesaj", "");
+    goster("degistirEkrani");
+  }
+  var ekranlar = ["girisEkrani", "degistirEkrani", "unuttumEkrani", "icerik"];
+  function goster(ad) { ekranlar.forEach(function (e) { $(e).hidden = e !== ad; }); window.scrollTo(0, 0); }
+  function yaz(id, metin, tur) { var m = $(id); m.textContent = metin || ""; m.className = "mesaj " + (tur || ""); }
+  function anahtarKaydet(a) { anahtar = a; try { a ? sessionStorage.setItem("refAnahtar", a) : sessionStorage.removeItem("refAnahtar"); } catch (e) {} }
+  function bekle(d, v) { $(d).disabled = v; }
+
+  // google.script.run çağrısı: başarıda f(cevap), bağlantı hatasında mesaj kutusuna yazar
+  // GitHub'daki sayfa (2026-11-28) Google'a fetch ile bağlanır; Google'ın kendi sayfasında google.script.run kullanılır
+  var API = "https://script.google.com/macros/s/AKfycbybpEQE3eujUCU7BaBbCTPu85JG7DO-xIC19Ned7dYqZsLMmkBtkGTSfjMmKlo9nW8oDg/exec";
+  function cagir(islev, argumanlar, mesajKutusu, f, dugme) {
+    if (dugme) bekle(dugme, true);
+    if (!(window.google && google.script && google.script.run)) {
+      fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ islem: "web", fn: islev, args: argumanlar }), redirect: "follow" })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (dugme) bekle(dugme, false); f(j || {}); })
+        .catch(function () { if (dugme) bekle(dugme, false); yaz(mesajKutusu, "Bağlantı kurulamadı. İnternetinizi kontrol edip yeniden deneyin.", "hata"); });
+      return;
+    }
+    var r = google.script.run
+      .withSuccessHandler(function (j) { if (dugme) bekle(dugme, false); f(j || {}); })
+      .withFailureHandler(function () { if (dugme) bekle(dugme, false); yaz(mesajKutusu, "Bağlantı kurulamadı. İnternetinizi kontrol edip yeniden deneyin.", "hata"); });
+    r[islev].apply(r, argumanlar);
+  }
+  function oturumBitti(j) {
+    if (j.oturumYok) { anahtarKaydet(null); goster("girisEkrani"); yaz("girisMesaj", j.hata, "hata"); return true; }
+    if (j.sifreDegistirmeli) { goster("degistirEkrani"); return true; }
+    return false;
+  }
+  function onayla(metin, evet) {
+    $("onayMetni").textContent = metin;
+    $("onay").hidden = false;
+    $("onayEvet").onclick = function () { $("onay").hidden = true; evet(); };
+    $("onayHayir").onclick = function () { $("onay").hidden = true; };
+  }
+
+  function icerikEkrani() {
+    cagir("ben", [anahtar], "girisMesaj", function (j) {
+      if (oturumBitti(j)) return;
+      $("hosgeldin").textContent = "Hoş geldiniz, " + (j.ad || "");
+      if (j.eposta) $("eposta").value = j.eposta;
+      goster("icerik");
+      kisileriYukle();
+    });
+  }
+
+  function kisileriYukle() {
+    cagir("kisiler", [anahtar], "kisiMesaj", function (j) {
+      if (oturumBitti(j)) return;
+      if (!j.liste) return yaz("kisiMesaj", j.hata || "Liste alınamadı.", "hata");
+      var kap = $("kisiListesi");
+      kap.innerHTML = "";
+      if (!j.liste.length) { kap.textContent = "Kayıtlı kişi yok."; return; }
+      j.liste.forEach(function (k) {
+        var d = document.createElement("div"); d.className = "kisi";
+        var ad = document.createElement("div"); ad.className = "ad"; ad.textContent = k.adSoyad; d.appendChild(ad);
+        var tel = document.createElement("div"); tel.className = "tel";
+        if (k.telefon) { var a = document.createElement("a"); a.href = "tel:" + String(k.telefon).replace(/[^\d+]/g, ""); a.textContent = "📞 " + k.telefon; tel.appendChild(a); }
+        else tel.textContent = "Telefon kayıtlı değil";
+        d.appendChild(tel);
+        if (k.kefalet) {
+          var c = document.createElement("div"); c.className = "cevap";
+          c.textContent = k.kefalet === "EVET" ? "✅ Kefilim" : "❌ Kefil değilim";
+          c.style.color = k.kefalet === "EVET" ? "var(--tamam)" : "var(--hata)";
+          d.appendChild(c);
+        } else {
+          var s = document.createElement("div"); s.className = "secim";
+          var e = document.createElement("button"); e.textContent = "Evet, kefilim";
+          var h = document.createElement("button"); h.textContent = "Hayır, kefil değilim"; h.className = "hayir";
+          e.onclick = function () { kefilIsaretle(k, true); };
+          h.onclick = function () { kefilIsaretle(k, false); };
+          s.appendChild(e); s.appendChild(h); d.appendChild(s);
+        }
+        kap.appendChild(d);
+      });
+    });
+  }
+  function kefilIsaretle(k, evet) {
+    onayla(k.adSoyad + " adlı kişiye " + (evet ? "KEFİL OLDUĞUNUZU" : "KEFİL OLMADIĞINIZI") + " onaylıyor musunuz? Cevabınız bir kez kaydedilir.", function () {
+      cagir("kefil", [anahtar, k.baglantiId, evet], "kisiMesaj", function (j) {
+        if (oturumBitti(j)) return;
+        yaz("kisiMesaj", j.tamam ? "Cevabınız kaydedildi. Teşekkür ederiz." : j.hata || "Kaydedilemedi.", j.tamam ? "tamam" : "hata");
+        kisileriYukle();
+      });
+    });
+  }
+
+  $("girisDugme").onclick = function () {
+    yaz("girisMesaj", "");
+    cagir("giris", [$("kod").value, $("sifre").value], "girisMesaj", function (j) {
+      if (!j.anahtar) return yaz("girisMesaj", j.hata || "Giriş yapılamadı.", "hata");
+      anahtarKaydet(j.anahtar);
+      $("eskiSifre").value = $("sifre").value;
+      $("sifre").value = "";
+      sifreVar = !!j.sifreVar;
+      $("eposta").value = j.eposta || "";
+      if (j.sifreDegistirmeli) {
+        degistirAc(true, sifreVar
+          ? "Devam etmek için e-posta adresinizi yazın. Şifrenizi unutursanız yenileme kodu bu adrese gönderilir."
+          : "İlk girişte şifrenizi değiştirmeniz ve e-posta adresinizi yazmanız zorunludur. Şifrenizi unutursanız yenileme kodu bu adrese gönderilir.");
+      } else icerikEkrani();
+    }, "girisDugme");
+  };
+  $("sifre").onkeydown = function (e) { if (e.key === "Enter") $("girisDugme").click(); };
+
+  $("degistirDugme").onclick = function () {
+    if ($("yeniSifre").value !== $("yeniSifre2").value) return yaz("degistirMesaj", "Yeni şifreler aynı değil.", "hata");
+    if (!sifreVar && !$("yeniSifre").value) return yaz("degistirMesaj", "Yeni şifre yazın.", "hata");
+    cagir("sifreDegistir", [anahtar, $("eskiSifre").value, $("yeniSifre").value, $("eposta").value], "degistirMesaj", function (j) {
+      if (j.oturumYok) return oturumBitti(j);
+      if (!j.tamam) return yaz("degistirMesaj", j.hata || "Kaydedilemedi.", "hata");
+      var sifreDegisti = !!$("yeniSifre").value;
+      ["eskiSifre", "yeniSifre", "yeniSifre2"].forEach(function (i) { $(i).value = ""; });
+      sifreVar = true;
+      yaz("degistirMesaj", "");
+      icerikEkrani();
+      yaz("raporMesaj", sifreDegisti ? "Bilgileriniz kaydedildi." : "E-posta adresiniz kaydedildi.", "tamam");
+    }, "degistirDugme");
+  };
+
+  $("unuttumDugme").onclick = function () { $("uKod").value = $("kod").value; yaz("unuttumMesaj", ""); goster("unuttumEkrani"); };
+  $("geriDugme").onclick = function () { goster("girisEkrani"); };
+  $("kodIsteDugme").onclick = function () {
+    cagir("kodIste", [$("uKod").value], "unuttumMesaj", function (j) {
+      if (j.mesaj) { yaz("unuttumMesaj", j.mesaj, "tamam"); $("yenileAlani").hidden = false; }
+      else yaz("unuttumMesaj", j.hata || "Kod istenemedi.", "hata");
+    }, "kodIsteDugme");
+  };
+  $("yenileDugme").onclick = function () {
+    if ($("uYeni").value !== $("uYeni2").value) return yaz("unuttumMesaj", "Yeni şifreler aynı değil.", "hata");
+    cagir("sifreYenile", [$("uKod").value, $("dKod").value, $("uYeni").value], "unuttumMesaj", function (j) {
+      if (!j.tamam) return yaz("unuttumMesaj", j.hata || "Kaydedilemedi.", "hata");
+      $("kod").value = $("uKod").value;
+      ["dKod", "uYeni", "uYeni2"].forEach(function (i) { $(i).value = ""; });
+      $("yenileAlani").hidden = true;
+      goster("girisEkrani");
+      yaz("girisMesaj", "Yeni şifreniz kaydedildi. Şimdi giriş yapabilirsiniz.", "tamam");
+    }, "yenileDugme");
+  };
+
+  $("sifreDegistirDugme").onclick = function () {
+    sifreVar = true;
+    degistirAc(false, "Mevcut şifrenizi yazın. Yeni şifre ya da yeni e-posta adresi belirleyebilirsiniz.");
+  };
+  $("cikisDugme").onclick = function () { anahtarKaydet(null); goster("girisEkrani"); };
+
+  $("raporDugme").onclick = function () {
+    yaz("raporMesaj", "Rapor hazırlanıyor, lütfen bekleyin…");
+    cagir("rapor", [anahtar], "raporMesaj", function (j) {
+      if (oturumBitti(j)) return;
+      if (!j.base64) return yaz("raporMesaj", j.hata || "Rapor alınamadı.", "hata");
+      var ikili = atob(j.base64), dizi = new Uint8Array(ikili.length);
+      for (var i = 0; i < ikili.length; i++) dizi[i] = ikili.charCodeAt(i);
+      var url = URL.createObjectURL(new Blob([dizi], { type: "application/pdf" }));
+      var a = document.createElement("a");
+      a.href = url; a.download = j.ad || "Referans_Raporu.pdf";
+      document.body.appendChild(a); a.click(); a.remove();
+      var t = j.tarih ? " (rapor tarihi: " + new Date(j.tarih).toLocaleString("tr-TR") + ")" : "";
+      yaz("raporMesaj", "Rapor indirildi. İndirilenler klasörünüze bakın." + t, "tamam");
+      // iPhone'da indirme çalışmazsa: aynı raporu yeni sekmede aç
+      var ac = document.createElement("a"); ac.href = url; ac.target = "_blank"; ac.textContent = " İnmediyse buraya dokunup açın.";
+      $("raporMesaj").appendChild(ac);
+    }, "raporDugme");
+  };
+
+  if (anahtar) icerikEkrani(); else goster("girisEkrani");
+})();
+</script>
+</body>
+</html>
